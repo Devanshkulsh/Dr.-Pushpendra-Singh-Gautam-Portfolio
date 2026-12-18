@@ -16,7 +16,7 @@ export const theme = {
   'font-display': '"DM Sans", system-ui, sans-serif',
   'font-body': '"Plus Jakarta Sans", system-ui, sans-serif',
   gutter: 'clamp(20px, 5.6vw, 94px)',
-  'section-space': 'clamp(72px, 9vw, 148px)',
+  'section-space': 'clamp(24px, 3.6vw, 56px)',
   'max-width': '1600px',
   radius: '2px',
 }

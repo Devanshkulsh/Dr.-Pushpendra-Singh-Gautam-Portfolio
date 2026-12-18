@@ -6,7 +6,7 @@ import { Action, Label, Photo } from './UI'
 export function About() {
   return (
     <section id="about" tabIndex={-1} className="section wrap about">
-      <Reveal as="figure" className="about__image">
+      <Reveal as="figure" className="about__image" image>
         <Photo image={photos.about} />
         <figcaption>{profile.name}</figcaption>
       </Reveal>

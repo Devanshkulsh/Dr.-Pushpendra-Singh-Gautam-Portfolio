@@ -9,6 +9,12 @@ const photo = (file, title, alt, source, dimensions = {}) => ({
 })
 
 export const photos = {
+  heroPortrait: {
+    src: '/images/hero-portrait.png',
+    alt: 'Dr. Pushpendra Singh Gautam with his hands clasped',
+    width: 1024,
+    height: 1536,
+  },
   portrait: photo('portrait.webp', 'Chairman’s portrait', 'Dr. Pushpendra Singh Gautam', '/chairman-welcome-message', { width: 948, height: 960 }),
   about: {
     src: '/images/about2.webp',

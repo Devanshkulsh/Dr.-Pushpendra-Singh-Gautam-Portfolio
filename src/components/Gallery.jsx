@@ -65,7 +65,7 @@ export function Media() {
       </Reveal>
       <div className="media__grid">
         {media.map(item => (
-          <Reveal as="article" key={item.src}>
+          <Reveal as="article" key={item.src} image>
             <a href={item.href}>
               <div className="media__photo"><Photo image={item} sizes="(max-width: 650px) 92vw, 40vw" /></div>
               <h3>{item.title}<Arrow direction="diagonal" /></h3>

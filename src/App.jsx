@@ -3,7 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 
 import { About, University, Vision, Initiatives } from './components/Leadership'
-import { Gallery } from './components/Gallery'
+import { Gallery, Media } from './components/Gallery'
 import { ChairmanMessage, Contact, Footer } from './components/Closing'
 import { themeVariables } from './theme/theme'
 
@@ -21,6 +21,7 @@ export default function App() {
             <Vision />
             <Initiatives />
             <Gallery />
+            <Media />
             <ChairmanMessage />
             <Contact />
           </main>

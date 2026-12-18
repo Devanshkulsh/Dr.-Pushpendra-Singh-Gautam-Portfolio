@@ -19,7 +19,7 @@ export default function Hero() {
               </div>
             </HeroReveal>
             <HeroReveal className="hero__visual" delay={0.08}>
-              <Photo image={photos.portrait} eager />
+              <Photo image={photos.heroPortrait} eager />
             </HeroReveal>
           </div>
         </div>

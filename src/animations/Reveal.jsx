@@ -13,8 +13,8 @@ export function Reveal({ as = 'div', children, className, image = false }) {
   const reduced = useReducedMotion()
   const Element = elements[as]
   return (
-    <Element className={className} variants={image ? mask : rise}
-      initial={reduced ? false : 'hidden'} whileInView="visible"
+    <Element className={className} variants={image ? undefined : rise}
+      initial={reduced || image ? false : 'hidden'} whileInView={image ? undefined : 'visible'}
       viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.85, ease }}>
       {children}
     </Element>

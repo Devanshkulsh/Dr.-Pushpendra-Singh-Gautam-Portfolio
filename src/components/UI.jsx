@@ -14,7 +14,7 @@ export function Action({ href, children, kind = 'solid', direction = 'diagonal' 
 }
 
 export function Label({ children }) {
-  return <p className="eyebrow"><span aria-hidden="true" />{children}</p>
+  return <p className="eyebrow">{children}</p>
 }
 
 export function Monogram() {
