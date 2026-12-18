@@ -50,12 +50,11 @@ export default function Navbar() {
     <header className={`masthead ${scrolled ? 'masthead--scrolled' : ''}`}>
       <div className="nav-shell">
         <a className="brand" href="#home" aria-label={`${profile.name}, home`}>
-          <Monogram /><span>Dr. Pushpendra<br />Singh Gautam</span>
+          <span>{profile.name}</span>
         </a>
         <nav className="nav-desktop" aria-label="Main navigation">
           {navigation.map(([id, title]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{title}</a>)}
         </nav>
-        <a className="nav-cta" href="#contact">Let’s connect <Arrow direction="diagonal" /></a>
         <button ref={trigger} className="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false" onClick={openMenu}>Menu <span aria-hidden="true" /></button>
       </div>
       <dialog id="mobile-menu" ref={menu} className="mobile-menu" aria-label="Main menu"
