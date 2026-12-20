@@ -103,20 +103,6 @@ button { cursor: pointer; }
 .university__image figcaption div > span { color: var(--site-soft); font-weight: 700; font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
 .university__image time, .university__image strong { font: 600 clamp(17px, 2.1vw, 29px)/1.18 var(--site-font); letter-spacing: -.025em; }
 
-.vision__grid { display: grid; grid-template-columns: 1.17fr 1fr; gap: clamp(32px, 7vw, 110px); align-items: start; }
-.vision .eyebrow, .vision p { color: var(--site-soft); }
-.vision h2 { color: var(--site-light); }
-.vision h2 em { color: var(--site-soft); }
-.vision__intro > p:not(.eyebrow) { max-width: 36ch; margin-top: 24px; }
-.vision__list { list-style: none; counter-reset: priority; border-bottom: 1px solid var(--line); }
-.vision__list li { counter-increment: priority; display: grid; grid-template-columns: 41px 1fr; padding-block: 15px; border-top: 1px solid var(--line); }
-.vision__list li::before { content: counter(priority, decimal-leading-zero); color: var(--site-soft); padding-top: 6px; font-size: .68rem; font-weight: 700; }
-.vision__list h3 { font-size: clamp(22px, 2.4vw, 32px); }
-.vision__list p { font-size: .81rem; margin-top: 5px; }
-.sculpture { position: relative; margin: 45px 0 0; width: 240px; max-width: 100%; height: 155px; perspective: 620px; }
-.sculpture i { position: absolute; inset: 17px auto auto 35px; width: 116px; height: 116px; border: 1px solid var(--site-soft); background: color-mix(in srgb, var(--site-accent) 8%, transparent); transform: rotateX(59deg) rotateZ(calc(34deg + var(--level) * 8deg)) translateZ(calc(var(--level) * 12px)); transition: transform .65s cubic-bezier(.22,1,.36,1); }
-.sculpture:hover i { transform: rotateX(58deg) rotateZ(calc(52deg + var(--level) * 11deg)) translateZ(calc(var(--level) * 14px)); }
-
 .initiatives__list { border-top: 1px solid var(--site-subtle); }
 .initiative { display: grid; grid-template-columns: minmax(145px, .65fr) 34px 1.5fr; align-items: center; gap: clamp(14px, 3vw, 42px); padding-block: 13px; border-bottom: 1px solid var(--site-subtle); }
 .initiative__photo { overflow: hidden; }
@@ -191,14 +177,12 @@ button { cursor: pointer; }
   @keyframes menu-in { from { opacity: 0; translate: 0 -8px; } }
 }
 @media (max-width: 760px) {
-  .message, .contact, .philosophy__grid, .vision__grid, .university__head { grid-template-columns: minmax(0, 1fr); }
+  .message, .contact, .philosophy__grid, .university__head { grid-template-columns: minmax(0, 1fr); }
   .message__copy { grid-row: 1; }
   .university__head > p { justify-self: start; }
   .university__image img { aspect-ratio: 1.65; }
   .message__portrait { max-width: 500px; }
   .message__portrait img { aspect-ratio: 1.08; }
-  .vision__intro { position: relative; }
-  .sculpture { display: none; }
 }
 @media (max-width: 600px) {
   .eyebrow { font-size: .75rem; letter-spacing: .15em; }

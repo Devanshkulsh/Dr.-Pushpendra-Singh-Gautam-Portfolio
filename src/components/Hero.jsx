@@ -30,7 +30,7 @@ export default function Hero() {
               className="mb-7 !text-4xl sm:!text-5xl xl:!text-6xl 2xl:!text-7xl"
             >
               Dr. Pushpendra
-              <span className="mt-2 block text-gold-ink!">
+              <span className="mt-2 block text-gold-ink">
                 Singh Gautam
               </span>
             </h1>
@@ -44,10 +44,10 @@ export default function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
 
               <a
-                href="#vision"
+                href="#leadership"
                 className="inline-flex items-center gap-6 bg-primary! px-7 py-4 text-sm font-semibold text-light! transition-colors duration-300 hover:bg-foreground!"
               >
-                Explore the vision
+                Explore the university
                 <span aria-hidden="true">→</span>
               </a>
 

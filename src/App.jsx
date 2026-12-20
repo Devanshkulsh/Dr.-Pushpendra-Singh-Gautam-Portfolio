@@ -2,7 +2,7 @@ import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 
-import { About, University, Vision, Initiatives } from './components/Leadership'
+import { About, University, Initiatives } from './components/Leadership'
 import { Gallery, Media } from './components/Gallery'
 import { ChairmanMessage, Contact, Footer } from './components/Closing'
 import { themeVariables } from './theme/theme'
@@ -18,7 +18,6 @@ export default function App() {
             <Hero />
             <About />
             <University />
-            <Vision />
             <Initiatives />
             <Gallery />
             <Media />

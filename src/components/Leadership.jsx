@@ -4,7 +4,6 @@ import {
   initiatives,
   message,
   principles,
-  priorities,
   university
 } from '../data/profile'
 import { photos } from '../data/photos'
@@ -203,56 +202,6 @@ export function University() {
         </figcaption>
       </Reveal>
 
-    </section>
-  )
-}
-
-export function Vision() {
-  return (
-    <section
-      id="vision"
-      tabIndex={-1}
-      className="vision bg-primary text-light"
-    >
-      <div className="section wrap vision__grid">
-
-        <Reveal className="vision__intro">
-          <Label>Vision & future</Label>
-
-          <h2>
-            Building institutions.
-            <br />
-            <em>Empowering generations.</em>
-          </h2>
-
-          <p>
-            The Chairman’s vision connects the opportunities
-            available to students with the long-term needs
-            of Bundelkhand.
-          </p>
-
-          <div className="sculpture" aria-hidden="true">
-            {Array.from({ length: 7 }, (_, index) => (
-              <i
-                key={index}
-                style={{ '--level': index }}
-              />
-            ))}
-          </div>
-        </Reveal>
-
-        <ol className="vision__list">
-          {priorities.map(([title, description]) => (
-            <li key={title}>
-              <Reveal>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-
-      </div>
     </section>
   )
 }

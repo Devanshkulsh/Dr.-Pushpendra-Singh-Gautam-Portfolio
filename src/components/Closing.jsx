@@ -56,7 +56,7 @@ export function ChairmanMessage() {
           {/* Chairman Message */}
           <Reveal className="px-2 sm:px-6 lg:px-8">
 
-            <p className="mb-6 text-sm font-semibold uppercase tracking-[3px] !text-[#b38b35]">
+            <p className="mb-6 text-sm font-semibold uppercase tracking-[3px] text-gold-ink!">
               From the Chairman’s desk
             </p>
 
@@ -65,7 +65,7 @@ export function ChairmanMessage() {
               className="mb-7 ![font-family:Inter,Arial,sans-serif] !text-4xl !font-extrabold !leading-[1.12] !tracking-[-0.035em] !text-black sm:!text-5xl xl:!text-6xl"
             >
               The Chairman’s
-              <span className="mt-2 block !text-[#b38b35]">
+              <span className="mt-2 block text-gold-ink!">
                 welcome.
               </span>
             </h2>

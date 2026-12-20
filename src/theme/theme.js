@@ -8,7 +8,7 @@ export const theme = {
   muted: '#56534E',
   light: '#FFFFFF',
   subtle: '#DED8CA',
-  restoration: '#806016',
+  restoration: '#B38B35',
   font: '"Inter", Arial, sans-serif',
   gutter: 'clamp(20px, 5.6vw, 94px)',
   'section-space': 'clamp(24px, 3.6vw, 56px)',
