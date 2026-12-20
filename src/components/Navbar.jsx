@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from 'react'
 import { navigation, profile } from '../data/profile'
 import { Arrow, Monogram } from './UI'
@@ -6,27 +7,43 @@ export default function Navbar() {
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
   const menu = useRef(null)
-  const trigger = useRef(null)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     let frame = 0
+
     const update = () => {
       const line = window.innerHeight * 0.32
+
       const visible = navigation
-        .map(([id]) => [id, document.getElementById(id)?.getBoundingClientRect().top])
+        .map(([id]) => [
+          id,
+          document.getElementById(id)?.getBoundingClientRect().top
+        ])
         .filter(([, top]) => top <= line)
         .sort((a, b) => b[1] - a[1])
+
       setActive(visible[0]?.[0] ?? 'home')
       setScrolled(window.scrollY > 34)
       frame = 0
     }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
     const desktop = matchMedia('(min-width: 1080px)')
-    const closeOnDesktop = ({ matches }) => { if (matches) menu.current?.close() }
+
+    const closeOnDesktop = ({ matches }) => {
+      if (matches) menu.current?.close()
+    }
+
     update()
+
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
     desktop.addEventListener('change', closeOnDesktop)
+
     return () => {
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
@@ -37,7 +54,7 @@ export default function Navbar() {
 
   function openMenu() {
     menu.current.showModal()
-    trigger.current.setAttribute('aria-expanded', 'true')
+    setMenuOpen(true)
   }
 
   function chooseSection(event) {
@@ -47,27 +64,82 @@ export default function Navbar() {
   }
 
   return (
-    <header className={`masthead ${scrolled ? 'masthead--scrolled' : ''}`}>
+    <header className={scrolled ? 'masthead masthead--scrolled' : 'masthead'}>
       <div className="nav-shell">
-        <a className="brand" href="#home" aria-label={`${profile.name}, home`}>
-          <span>{profile.name}</span>
+        <a
+          href="#home"
+          aria-label={`${profile.name}, home`}
+          className="nav-logo"
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt=""
+          />
         </a>
-        <nav className="nav-desktop" aria-label="Main navigation">
-          {navigation.map(([id, title]) => <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{title}</a>)}
+
+        <nav
+          className="nav-desktop"
+          aria-label="Main navigation"
+        >
+          {navigation.map(([id, title]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? 'location' : undefined}
+            >
+              {title}
+            </a>
+          ))}
         </nav>
-        <button ref={trigger} className="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false" onClick={openMenu}>Menu <span aria-hidden="true" /></button>
+
+        <button
+          className="menu-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="mobile-menu"
+          aria-expanded={menuOpen}
+          onClick={openMenu}
+        >
+          Menu <span aria-hidden="true" />
+        </button>
+
       </div>
-      <dialog id="mobile-menu" ref={menu} className="mobile-menu" aria-label="Main menu"
-        onClose={() => trigger.current?.setAttribute('aria-expanded', 'false')}>
+
+      <dialog
+        id="mobile-menu"
+        ref={menu}
+        className="mobile-menu"
+        aria-label="Main menu"
+        onClose={() => setMenuOpen(false)}
+      >
         <div className="mobile-menu__head">
           <Monogram />
-          <button type="button" onClick={() => menu.current.close()}>Close <span aria-hidden="true">×</span></button>
+
+          <button
+            type="button"
+            onClick={() => menu.current.close()}
+          >
+            Close <span aria-hidden="true">×</span>
+          </button>
         </div>
+
         <nav aria-label="Mobile navigation">
-          {navigation.map(([id, title], index) => <a key={id} href={`#${id}`} onClick={chooseSection}
-            style={{ '--menu-index': index }} aria-current={active === id ? 'location' : undefined}>{title}<Arrow direction="diagonal" /></a>)}
+          {navigation.map(([id, title], index) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={chooseSection}
+              style={{ '--menu-index': index }}
+              aria-current={active === id ? 'location' : undefined}
+            >
+              {title}
+              <Arrow direction="diagonal" />
+            </a>
+          ))}
         </nav>
+
         <p>{profile.role}</p>
+
       </dialog>
     </header>
   )
