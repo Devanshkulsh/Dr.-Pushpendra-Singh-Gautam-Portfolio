@@ -10,8 +10,8 @@ export const profile = {
 
 export const navigation = [
   ['home', 'Home'], ['about', 'About'],
-  ['leadership', 'Leadership'], ['initiatives', 'Initiatives'],
-  ['gallery', 'Gallery'], ['contact', 'Contact'],
+  ['leadership', 'Leadership'], ['service', 'Public service'],
+  ['media', 'Media'], ['contact', 'Contact'],
 ]
 
 export const principles = [

@@ -52,24 +52,27 @@ export function About() {
             </p>
 
             <h2 className="mb-7">
-              A vision beyond
+              Education in
               <span className="mt-2 block text-gold-ink!">
-                boundaries.
+                Madhya Pradesh.
               </span>
             </h2>
 
             <p className="mb-6 !text-xl !font-semibold !leading-relaxed text-primary! lg:!text-2xl">
-              For Dr. Pushpendra Singh Gautam, higher education
-              has a responsibility to the region it serves.
+              Dr. Pushpendra Singh Gautam chairs Shri Krishna University
+              in Chhatarpur and Aryavart University in Bhopal.
             </p>
 
             <p className="max-w-2xl text-base !font-normal !leading-[1.85] text-muted! sm:text-lg">
-              As Chairman of Shri Krishna University in
-              Chhatarpur, he places regional needs at the centre
-              of institutional development. His welcome message
-              calls for wider access to education in Bundelkhand,
-              supported by modern academic facilities, relevant
-              research and practical learning.
+              He holds a Ph.D. in Education, an M.Sc. in Chemistry and a B.Ed.
+              In his book <cite lang="hi">शैक्षिक प्रबंधन</cite> (Educational Management),
+              he shares his views on how educational institutions are run.
+            </p>
+
+            <p className="mt-4 max-w-2xl text-muted sm:text-lg">
+              As regional president of Bharatiya Shikshan Mandal in Mahakoshal,
+              he helps organise workshops, study groups and membership drives
+              focused on Indian culture and education.
             </p>
 
             {/* Button */}

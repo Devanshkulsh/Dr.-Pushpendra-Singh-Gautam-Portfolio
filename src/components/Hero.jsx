@@ -69,7 +69,7 @@ export default function Hero() {
             <Photo
               image={portrait}
               eager
-              className="block !w-full !h-auto !max-w-full !object-contain lg:!w-[580px] lg:!h-[78svh] lg:!object-cover lg:!object-top"
+              className="block rounded-xl !w-full !h-auto !max-w-full !object-contain lg:!w-[580px] lg:!h-[78svh] lg:!object-cover lg:!object-top"
             />
           </HeroReveal>
 
