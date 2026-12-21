@@ -1,4 +1,3 @@
-
 import { HeroReveal } from '../animations/Reveal'
 import { photos } from '../data/photos'
 import { profile } from '../data/profile'
@@ -40,12 +39,12 @@ export default function Hero() {
               Bundelkhand develop practical skills.
             </p>
 
-            {/* Buttons */}
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            {/* Responsive Buttons */}
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
 
               <a
                 href="#leadership"
-                className="inline-flex items-center gap-6 bg-primary! px-7 py-4 text-sm font-semibold text-light! transition-colors duration-300 hover:bg-foreground!"
+                className="inline-flex w-full items-center justify-between gap-6 border border-transparent bg-primary! px-7 py-4 text-sm font-semibold text-light! transition-colors duration-300 hover:bg-foreground! sm:w-auto"
               >
                 Explore the university
                 <span aria-hidden="true">→</span>
@@ -53,7 +52,7 @@ export default function Hero() {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-6 border border-primary px-7 py-4 text-sm font-semibold text-primary! transition-colors duration-300 hover:bg-primary! hover:text-light!"
+                className="inline-flex w-full items-center justify-between gap-6 border border-primary px-7 py-4 text-sm font-semibold text-primary! transition-colors duration-300 hover:bg-primary! hover:text-light! sm:w-auto"
               >
                 Get in touch
                 <span aria-hidden="true">→</span>
