@@ -1,3 +1,9 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+
 @import '@fontsource/poppins/400.css';
 @import '@fontsource/poppins/500.css';
 @import '@fontsource/poppins/600.css';
@@ -26,6 +32,20 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .wrap { max-width: var(--site-max-width); padding-inline: var(--site-gutter); margin-inline: auto; }
 .section { padding-block: clamp(20px, 2.8vw, 44px) var(--site-section-space); }
+.section-tab {
+  display: grid;
+  align-items: center;
+  width: clamp(155px, 15.4vw, 250px);
+  min-height: clamp(42px, 3.4vw, 54px);
+  padding-inline: clamp(20px, 2.7vw, 44px);
+  border-radius: 0 999px 999px 999px;
+  background: var(--site-accent);
+  color: var(--site-primary);
+  font-size: clamp(.9rem, 1.25vw, 1.25rem);
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
 section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 section[id] { scroll-margin-top: var(--nav-offset); }
 h3 { font-weight: 600; }

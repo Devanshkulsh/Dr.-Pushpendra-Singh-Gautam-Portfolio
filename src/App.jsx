@@ -3,6 +3,8 @@ import Navbar from './components/FloatingNavbar'
 import Hero from './components/HeroSlider'
 import './components/landing.css'
 import { About, University } from './components/Leadership'
+import Journey from './components/Journey'
+import Impact from './components/Impact'
 import PublicService from './components/PublicService'
 import { Media } from './components/Gallery'
 import { ChairmanMessage, Contact, Footer } from './components/Closing'
@@ -18,6 +20,8 @@ export default function App() {
           <main id="main" tabIndex={-1}>
             <Hero />
             <About />
+            <Journey />
+            <Impact />
             <University />
             <PublicService />
             <Media />
