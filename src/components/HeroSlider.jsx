@@ -18,20 +18,13 @@ const slides = [
 
 export default function HeroSlider() {
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const touch = useRef(null)
   const slide = slides[index]
 
   useEffect(() => {
-    if (paused) return
-    const timer = setInterval(() => setIndex(i => (i + 1) % slides.length), 8000)
-    return () => clearInterval(timer)
-  }, [paused])
-
-  function select(i) {
-    setIndex(i)
-    setPaused(true)
-  }
+    const timer = setTimeout(() => setIndex((index + 1) % slides.length), 5000)
+    return () => clearTimeout(timer)
+  }, [index])
 
   function swipe(event) {
     if (!touch.current) return
@@ -40,7 +33,7 @@ export default function HeroSlider() {
     const dy = clientY - touch.current.clientY
     touch.current = null
     if (Math.abs(dx) > Math.max(48, Math.abs(dy))) {
-      select((index + (dx < 0 ? 1 : -1) + slides.length) % slides.length)
+      setIndex((index + (dx < 0 ? 1 : -1) + slides.length) % slides.length)
     }
   }
 
@@ -55,7 +48,7 @@ export default function HeroSlider() {
             fetchPriority={i ? 'low' : 'high'} className={index === i ? 'visible-slide' : ''} />
         ))}
       </div>
-      <div className="showcase-copy" aria-live={paused ? 'polite' : 'off'}>
+      <div className="showcase-copy" aria-live="off">
         <p className="showcase-title" key={slide.title}>{slide.title}</p>
         <p className="showcase-role">Hon’ble Chairman</p>
         <h1 id="hero-title">{profile.name}</h1>
@@ -71,7 +64,7 @@ export default function HeroSlider() {
       <div className="showcase-controls">
         {slides.map(({ title }, i) => (
           <button key={title} type="button" aria-label={`Show ${title}`}
-            aria-current={i === index || undefined} onClick={() => select(i)} />
+            aria-current={i === index || undefined} onClick={() => setIndex(i)} />
         ))}
       </div>
     </section>
