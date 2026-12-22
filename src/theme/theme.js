@@ -9,7 +9,7 @@ export const theme = {
   light: '#FFFFFF',
   subtle: '#DED8CA',
   restoration: '#B38B35',
-  font: '"Inter", Arial, sans-serif',
+  font: '"Poppins", sans-serif',
   gutter: 'clamp(20px, 5.6vw, 94px)',
   'section-space': 'clamp(24px, 3.6vw, 56px)',
   'max-width': '1600px',

@@ -1,0 +1,188 @@
+.service {
+  --space: clamp(48px, 6vw, 96px);
+  padding-bottom: var(--space);
+}
+.service-overview {
+  background: var(--site-primary);
+  color: var(--site-light);
+  padding-block: var(--space);
+  text-align: center;
+}
+.service-overview .eyebrow, .service-stats sup { color: var(--site-accent); }
+.service-overview h2 { color: inherit; font-weight: 400; margin-top: 14px; }
+.service-overview em { color: var(--site-accent); font-weight: 500; }
+.service-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(32px, 4vw, 60px);
+}
+.service-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 2vw;
+}
+.service-stats > div + div { border-left: 1px solid #ffffff38; }
+.service-stats dt { color: var(--site-subtle); max-width: 32ch; line-height: 1.55; text-wrap: balance; }
+.service-stats dd { order: -1; font: 400 clamp(40px, 4.6vw, 74px)/1 var(--site-font); letter-spacing: -.04em; }
+.service-stats sup { font: 400 .55em var(--site-font); margin-left: .08em; }
+
+.community {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5vw;
+  margin-block: var(--space);
+}
+.community h3 { font-size: clamp(36px, 3.6vw, 56px); font-weight: 400; line-height: 1.1; }
+.community-row { border-bottom: 1px solid var(--site-subtle); }
+.community-row:first-child { border-top: 1px solid var(--site-subtle); }
+.community-row button {
+  scroll-margin-block: var(--nav-offset) 80px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2em 1fr auto;
+  align-items: center;
+  padding: 1.1em 0;
+  text-align: left;
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+.community-row button span { font: 400 .8em var(--site-font); color: var(--site-restoration); }
+.community-row i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin-left: 12px;
+  border: 1px solid var(--site-subtle);
+  transition: background .25s;
+}
+.community-row i::before, .community-row i::after {
+  content: '';
+  grid-area: 1/1;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform .25s;
+}
+.community-row button[aria-expanded=false] i::after { transform: rotate(90deg); }
+.community-row button:hover i { border-color: var(--site-accent); }
+.community-row button[aria-expanded=true] i { background: var(--site-accent); border-color: transparent; }
+.community-panel {
+  padding: 0 5% 26px clamp(36px, 3vw, 48px);
+  max-width: 84ch;
+  animation: service-enter .3s ease;
+}
+.community-panel p, .milestone-copy p, .political-note { line-height: 1.7; color: var(--site-muted); }
+.community-panel p + p { margin-top: 1em; }
+@keyframes service-enter { from { opacity: 0; transform: translateY(5px); } }
+
+.political { border-top: 1px solid var(--site-accent); }
+.political-heading { display: flex; align-items: center; }
+.political-heading h3 {
+  margin-right: auto;
+  background: var(--site-accent);
+  border-radius: 0 30px 30px 30px;
+  padding: 14px 32px;
+  font-size: clamp(17px, 1.4vw, 22px);
+  font-weight: 500;
+}
+.political-heading button { width: 46px; height: 46px; display: grid; place-items: center; }
+.political-heading button:hover { color: var(--site-restoration); }
+.political-heading svg { width: 27px; height: 27px; }
+.political-years {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: clamp(24px, 3.5vw, 56px) 0;
+}
+.political-years::before {
+  content: '';
+  position: absolute;
+  inset: auto 10% 12px;
+  height: 1px;
+  background: var(--site-subtle);
+}
+.political-years button {
+  position: relative;
+  padding: 4px 0 7px;
+  font-size: clamp(15px, 1.25vw, 20px);
+  color: var(--site-muted);
+}
+.political-years button::after {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: 15px auto 0;
+  background: var(--site-subtle);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--site-background);
+}
+.political-years button[aria-current] { color: var(--site-primary); font-weight: 600; }
+.political-years button[aria-current]::after, .political-years button:hover::after {
+  background: var(--site-accent);
+  box-shadow: 0 0 0 5px var(--site-background), 0 0 0 6px var(--site-accent);
+}
+.milestone {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  margin-inline: 4%;
+  background: var(--site-surface);
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+}
+.milestone-photo {
+  background: radial-gradient(ellipse at 50% 65%, #fff9e9, #dfcda4);
+  min-height: clamp(320px, 29vw, 470px);
+  position: relative;
+}
+.milestone-photo img { position: absolute; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.milestone > div:last-child { align-self: center; padding: 80px 9% 56px; }
+.milestone-copy h4, .milestone-copy p { animation: service-enter .35s ease; }
+.milestone-copy span {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: var(--site-accent);
+  padding: .4em .8em;
+  font-size: clamp(18px, 1.7vw, 28px);
+  font-weight: 500;
+}
+.milestone-copy h4 { font: 400 clamp(28px, 2.6vw, 44px)/1.12 var(--site-font); letter-spacing: -.025em; text-wrap: balance; }
+.milestone-copy p { margin-top: 16px; font-size: clamp(16px, 1.18vw, 19px); }
+.political-note { max-width: 82ch; margin: 30px auto 0; text-align: center; text-wrap: balance; }
+
+@media (max-width: 900px) {
+  .community { grid-template-columns: 1fr; gap: 26px; }
+  .milestone { margin: 0; grid-template-columns: 41% 1fr; }
+  .service-stats dt { font-size: .9rem; }
+}
+@media (max-width: 680px) {
+  .service-overview h2 { font-size: clamp(29px, 8vw, 42px); }
+  .service-stats { grid-template-columns: 1fr; margin-top: 20px; text-align: left; }
+  .service-stats > div { display: grid; grid-template-columns: 39% 1fr; padding: 20px 0; }
+  .service-stats > div + div { border-left: none; border-top: 1px solid #ffffff38; }
+  .service-stats > div:last-child { padding-bottom: 0; }
+  .service-stats dd { font-size: clamp(26px, 8vw, 46px); }
+  .service-stats dt { text-wrap: pretty; font-size: .875rem; }
+  .community h3 { font-size: clamp(27px, 7vw, 36px); }
+  .community-row button { font-size: 1.05rem; grid-template-columns: 1.8em 1fr auto; }
+  .community-row i { width: 32px; height: 32px; }
+  .community-panel { padding: 0 0 22px; font-size: .95rem; }
+  .political-heading h3 { padding: 13px 23px; }
+  .political-years { grid-template-columns: 1.55fr repeat(4, 1fr); }
+  .political-years::before { left: 14%; right: 9%; }
+  .political-years button { font-size: clamp(12px, 3.4vw, 16px); }
+  .milestone { grid-template-columns: 1fr; }
+  .milestone-photo { min-height: clamp(190px, 56vw, 280px); }
+  .milestone > div:last-child { padding: 26px 6%; }
+  .milestone-copy span { font-size: 15px; }
+  .milestone-copy h4 { font-size: 26px; }
+  .milestone-copy p, .political-note { font-size: .94rem; }
+  .political-note { margin-top: 22px; text-align: left; text-wrap: pretty; }
+}

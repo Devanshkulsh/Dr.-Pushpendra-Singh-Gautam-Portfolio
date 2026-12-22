@@ -1,10 +1,14 @@
-import { Label } from './UI'
+﻿import { useEffect, useRef, useState } from 'react'
+import { animate, useInView, useReducedMotion } from 'motion/react'
+import { photos } from '../data/photos'
+import { Arrow, Label, Photo } from './UI'
+import './public-service.css'
 
 // Figures and campaign history from Dr. Gautam’s परिचय-पत्र, pages 2–3.
 const highlights = [
-  ['4,000+', 'students found work with industrial, automotive and other employers'],
-  ['40,000+', 'saplings planted on campuses and in an adopted village'],
-  ['5,000+', 'national flags distributed free during Har Ghar Tiranga'],
+  [4000, 'students found work with industrial, automotive and other employers'],
+  [40000, 'saplings planted on campuses and in an adopted village'],
+  [5000, 'national flags distributed free during Har Ghar Tiranga'],
 ]
 
 const projects = [
@@ -28,58 +32,155 @@ const projects = [
 ]
 
 const campaigns = [
-  ['2008–2022', 'Took part in Bharatiya Janata Party (BJP) outreach during municipal elections in Chhatarpur.'],
-  ['2014', 'Supported the BJP’s Lok Sabha campaign in Hamirpur, Uttar Pradesh, through digital outreach and social media.'],
-  ['2018', 'Managed Harishankar Khatik’s Assembly campaign in Jatara and supported the BJP campaign in Chhatarpur.'],
-  ['2020', 'Managed Govind Singh Rajput’s by-election campaign in Surkhi, Sagar district, and joined voter outreach in Bada Malhera.'],
-  ['2022', 'Managed Rakesh Goswami’s campaign in Mahoba during the Uttar Pradesh Assembly elections.'],
+  ['2008–2022', 'Municipal elections in Chhatarpur', 'Took part in Bharatiya Janata Party (BJP) outreach during municipal elections in Chhatarpur.'],
+  ['2014', 'Digital outreach in Hamirpur', 'Supported the BJP’s Lok Sabha campaign in Hamirpur, Uttar Pradesh, through digital outreach and social media.'],
+  ['2018', 'Assembly elections in Jatara and Chhatarpur', 'Managed Harishankar Khatik’s Assembly campaign in Jatara and supported the BJP campaign in Chhatarpur.'],
+  ['2020', 'By-election in Surkhi', 'Managed Govind Singh Rajput’s by-election campaign in Surkhi, Sagar district, and joined voter outreach in Bada Malhera.'],
+  ['2022', 'Assembly campaign in Mahoba', 'Managed Rakesh Goswami’s campaign in Mahoba during the Uttar Pradesh Assembly elections.'],
 ]
+
+const numbers = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 })
+
+function Counter({ value }) {
+  const number = useRef(null)
+  const visible = useInView(number, { amount: 0.5 })
+  const reduced = useReducedMotion()
+
+  useEffect(() => {
+    const node = number.current
+    if (reduced || !visible) {
+      node.textContent = numbers.format(value)
+      return
+    }
+    const animation = animate(0, value, {
+      duration: 1.5,
+      ease: 'easeOut',
+      onUpdate: current => { node.textContent = numbers.format(current) },
+    })
+    return () => animation.stop()
+  }, [visible, reduced, value])
+
+  return (
+    <dd>
+      <span className="sr-only">{numbers.format(value)}+</span>
+      <span aria-hidden="true"><span ref={number}>{numbers.format(value)}</span><sup>+</sup></span>
+    </dd>
+  )
+}
+
+function CommunityInitiatives() {
+  const [open, setOpen] = useState(0)
+
+  function toggle(index, button) {
+    if (open === index) {
+      setOpen(null)
+      return
+    }
+    setOpen(index)
+    // Collapsing a longer panel above can move the new heading behind the navbar.
+    requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest', behavior: 'instant' }))
+  }
+
+  return (
+    <div className="community">
+      <h3>Community initiatives</h3>
+      <div>
+        {projects.map(([title, paragraphs], i) => {
+          const expanded = open === i
+          const id = 'project-' + i
+          return (
+            <div key={title} className="community-row">
+              <h4>
+                <button aria-controls={id} aria-expanded={expanded}
+                  onClick={event => toggle(i, event.currentTarget)}>
+                  <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  {title}
+                  <i aria-hidden="true" />
+                </button>
+              </h4>
+              <div id={id} className="community-panel" hidden={!expanded}>
+                {paragraphs.map(text => <p key={text}>{text}</p>)}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+function PoliticalWork() {
+  const [index, setIndex] = useState(0)
+  const [year, title, description] = campaigns[index]
+  const start = useRef(null)
+
+  function move(step) {
+    setIndex(i => (i + step + campaigns.length) % campaigns.length)
+  }
+
+  function swipe(event) {
+    if (!start.current) return
+    const dx = event.changedTouches[0].clientX - start.current.clientX
+    const dy = event.changedTouches[0].clientY - start.current.clientY
+    start.current = null
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy))) move(dx < 0 ? 1 : -1)
+  }
+
+  return (
+    <section className="political" aria-labelledby="political-title">
+      <div className="political-heading">
+        <h3 id="political-title">Political work</h3>
+        <button aria-label="Previous milestone" onClick={() => move(-1)}><Arrow direction="left" /></button>
+        <button aria-label="Next milestone" onClick={() => move(1)}><Arrow /></button>
+      </div>
+      <div className="political-years" role="group" aria-label="Campaign years">
+        {campaigns.map(([date], i) => (
+          <button key={date} onClick={() => setIndex(i)} aria-current={index === i || undefined}>
+            {date}
+          </button>
+        ))}
+      </div>
+      <div className="milestone"
+        onTouchStart={e => { start.current = e.touches.length === 1 ? e.touches[0] : null }}
+        onTouchEnd={swipe}>
+        <div className="milestone-photo"><Photo image={photos.portrait} /></div>
+        <div aria-live="polite" aria-atomic="true">
+          <div key={year} className="milestone-copy">
+            <span>{year}</span>
+            <h4>{title}</h4>
+            <p>{description}</p>
+          </div>
+        </div>
+      </div>
+      <p className="political-note">
+        Dr. Gautam reports helping more than 1,000 young people join the BJP
+        and connecting 10,000 intellectuals with the party through seminars
+        across Madhya Pradesh.
+      </p>
+    </section>
+  )
+}
 
 export default function PublicService() {
   return (
-    <section id="service" tabIndex={-1} aria-labelledby="service-title" className="my-6 bg-surface">
-      <div className="wrap py-12 lg:py-20">
-        <Label>Public service</Label>
-        <h2 id="service-title">Beyond the <em>campus.</em></h2>
-        <dl className="my-10 grid gap-6 md:grid-cols-3 lg:gap-14">
-          {highlights.map(([value, description]) => (
-            <div key={value} className="flex flex-col border-t-2 border-accent pt-5">
-              <dt className="mt-3 max-w-sm leading-relaxed text-muted">{description}</dt>
-              <dd className="order-first text-4xl font-bold tracking-tight text-primary lg:text-5xl">{value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="grid gap-10 border-t border-subtle pt-9 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <h3 className="mb-5 text-2xl">Community initiatives</h3>
-            {projects.map(([title, paragraphs], index) => (
-              <details key={title} open={index === 0} className="border-b border-subtle">
-                <summary className="cursor-pointer py-4 font-semibold marker:text-gold-ink">
-                  {title}
-                </summary>
-                {paragraphs.map(text => <p key={text} className="mb-4 text-muted">{text}</p>)}
-              </details>
+    <section id="service" tabIndex={-1} aria-labelledby="service-title" className="service">
+      <div className="service-overview">
+        <div className="wrap">
+          <Label>Public service</Label>
+          <h2 id="service-title">Beyond the <em>campus.</em></h2>
+          <dl className="service-stats">
+            {highlights.map(([value, description]) => (
+              <div key={value}>
+                <dt>{description}</dt>
+                <Counter value={value} />
+              </div>
             ))}
-          </div>
-          <div>
-            <h3 className="mb-6 text-2xl">Political work</h3>
-            <ol className="ml-1 border-l border-subtle">
-              {campaigns.map(([year, description]) => (
-                <li key={year} className="relative grid gap-1 pb-5 pl-5 sm:grid-cols-[6.5rem_1fr]">
-                  <span aria-hidden="true" className="absolute -left-[5px] top-2 size-[9px] rounded-full bg-accent" />
-                  <strong className="leading-7">{year}</strong>
-                  <p className="text-muted">{description}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="border-t border-subtle pt-5 text-muted">
-              Dr. Gautam reports helping more than 1,000 young people join the BJP
-              and connecting 10,000 intellectuals with the party through seminars
-              across Madhya Pradesh.
-            </p>
-          </div>
+          </dl>
         </div>
+      </div>
+      <div className="wrap">
+        <CommunityInitiatives />
+        <PoliticalWork />
       </div>
     </section>
   )

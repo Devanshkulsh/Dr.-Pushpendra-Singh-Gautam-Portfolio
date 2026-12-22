@@ -1,8 +1,7 @@
 import { useRef, useState } from 'react'
 import { Reveal } from '../animations/Reveal'
 import { gallery, media } from '../data/photos'
-import { university } from '../data/profile'
-import { Action, Arrow, Label, Photo } from './UI'
+import { Arrow, Label, Photo } from './UI'
 
 export function Gallery() {
   const [index, setIndex] = useState(0)
@@ -58,24 +57,22 @@ export function Gallery() {
 
 export function Media() {
   return (
-    <section className="section wrap media" id="media" tabIndex={-1}>
-      <Reveal className="university__head">
-        <div><Label>Leadership moments & media</Label><h2>University life <em>in pictures.</em></h2></div>
-        <p>Academic gatherings and campus events from the university’s official archive.</p>
-      </Reveal>
-      <div className="media__grid">
-        {media.map(item => (
-          <Reveal as="article" key={item.src} image>
-            <a href={item.href}>
-              <div className="media__photo"><Photo image={item} sizes="(max-width: 650px) 92vw, 40vw" /></div>
-              <h3>{item.title}<Arrow direction="diagonal" /></h3>
+    <section className="media" id="media" tabIndex={-1} aria-labelledby="media-title">
+      <div className="wrap">
+        <Reveal className="media__intro">
+          <Label>Leadership moments &amp; media</Label>
+          <h2 id="media-title">University life <em>in pictures.</em></h2>
+          <p>Academic gatherings and campus events from the university’s official archive.</p>
+        </Reveal>
+        <div className="media__grid">
+          {media.map(item => (
+            <a href={item.href} key={item.src} className="media__album">
+              <Photo image={item} />
+              <h3>{item.title}</h3>
+              <span aria-hidden="true"><Arrow direction="diagonal" /></span>
             </a>
-          </Reveal>
-        ))}
-      </div>
-      <div className="media__links">
-        <Action href={`${university}/event-gallery`} kind="link">University event archive</Action>
-        <Action href={`${university}/video-gallery`} kind="link">University videos</Action>
+          ))}
+        </div>
       </div>
     </section>
   )

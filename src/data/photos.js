@@ -22,7 +22,7 @@ export const photos = {
     width: 387,
     height: 516,
   },
-  campus: photo('campus.webp', 'University campus', 'Main campus of Shri Krishna University', '/', { width: 876, height: 584 }),
+  campus: photo('univeristy.webp', 'University campus', 'Main campus of Shri Krishna University', '/', { width: 876, height: 584 }),
   campusEast: photo('campus-east.webp', 'Academic buildings', 'Academic buildings at Shri Krishna University', '/', { width: 876, height: 584 }),
   campusWest: photo('campus-west.webp', 'Campus grounds', 'Grounds of Shri Krishna University', '/', { width: 876, height: 584 }),
   library: photo('library.webp', 'Academic library', 'Academic library at Shri Krishna University', '/library', {

@@ -26,3 +26,9 @@ export const initiatives = [
   ['Agriculture, research & skills', 'Agriculture · Research & Higher Studies · Skills Development', 'reading'],
   ['Culture, language & communication', 'Communication & Media · Languages & Literature · Culture & Creative Disciplines', 'library'],
 ]
+
+export const socialLinks = {
+  LinkedIn: '',
+  Instagram: '',
+  Facebook: '',
+}
