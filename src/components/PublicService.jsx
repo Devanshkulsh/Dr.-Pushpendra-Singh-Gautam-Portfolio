@@ -1,5 +1,5 @@
-﻿import { useEffect, useRef, useState } from 'react'
-import { animate, useInView, useReducedMotion } from 'motion/react'
+﻿import { useRef, useState } from 'react'
+import Counter from './Counter'
 import { photos } from '../data/photos'
 import { Arrow, Label, Photo } from './UI'
 import './public-service.css'
@@ -38,35 +38,6 @@ const campaigns = [
   ['2020', 'By-election in Surkhi', 'Managed Govind Singh Rajput’s by-election campaign in Surkhi, Sagar district, and joined voter outreach in Bada Malhera.'],
   ['2022', 'Assembly campaign in Mahoba', 'Managed Rakesh Goswami’s campaign in Mahoba during the Uttar Pradesh Assembly elections.'],
 ]
-
-const numbers = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 })
-
-function Counter({ value }) {
-  const number = useRef(null)
-  const visible = useInView(number, { amount: 0.5 })
-  const reduced = useReducedMotion()
-
-  useEffect(() => {
-    const node = number.current
-    if (reduced || !visible) {
-      node.textContent = numbers.format(value)
-      return
-    }
-    const animation = animate(0, value, {
-      duration: 1.5,
-      ease: 'easeOut',
-      onUpdate: current => { node.textContent = numbers.format(current) },
-    })
-    return () => animation.stop()
-  }, [visible, reduced, value])
-
-  return (
-    <dd>
-      <span className="sr-only">{numbers.format(value)}+</span>
-      <span aria-hidden="true"><span ref={number}>{numbers.format(value)}</span><sup>+</sup></span>
-    </dd>
-  )
-}
 
 function CommunityInitiatives() {
   const [open, setOpen] = useState(0)
@@ -172,7 +143,7 @@ export default function PublicService() {
             {highlights.map(([value, description]) => (
               <div key={value}>
                 <dt>{description}</dt>
-                <Counter value={value} />
+                <Counter value={value} showPlus />
               </div>
             ))}
           </dl>
