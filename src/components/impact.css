@@ -35,6 +35,9 @@
 
 .impact__employment {
   position: relative;
+  /* Contain the rotating layers' corners while leaving room for the glow. */
+  overflow: clip;
+  overflow-clip-margin: 14px;
   display: grid;
   align-content: center;
   gap: clamp(10px, 1.4vw, 22px);
@@ -43,6 +46,32 @@
   padding: 12% 7% 17%;
   border-radius: 50%;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .impact__employment::before,
+  .impact__employment::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: employment-orbit 4s linear infinite;
+  }
+
+  .impact__employment::before {
+    background: conic-gradient(transparent 68%, var(--site-accent) 94%, var(--site-restoration));
+    mask: radial-gradient(closest-side, transparent calc(100% - 7px), black calc(100% - 6px) calc(100% - 3px), transparent calc(100% - 2px));
+  }
+
+  .impact__employment::after {
+    background: radial-gradient(circle at 50% 5px, var(--site-accent) 4px, transparent 5px);
+    filter: drop-shadow(0 0 4px var(--site-accent));
+  }
+
+  @keyframes employment-orbit {
+    to { transform: rotate(1turn); }
+  }
 }
 
 .impact__employment h3 {
@@ -83,6 +112,7 @@
 
 .impact__card {
   border-radius: clamp(12px, 1.15vw, 20px);
+  overflow-wrap: anywhere;
 }
 
 .impact__card summary {

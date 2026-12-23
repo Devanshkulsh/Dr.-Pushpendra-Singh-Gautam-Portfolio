@@ -1,3 +1,4 @@
+import Counter from './Counter'
 import { Arrow } from './UI'
 import './impact.css'
 
@@ -55,11 +56,11 @@ export default function Impact() {
             <dl>
               <div>
                 <dt>People employed directly</dt>
-                <dd>3,000</dd>
+                <Counter value={3000} />
               </div>
               <div>
                 <dt>People employed indirectly</dt>
-                <dd>25,000</dd>
+                <Counter value={25000} />
               </div>
             </dl>
             <a className="impact__icon impact__employment-link" href="#service" aria-label="Explore public service">
