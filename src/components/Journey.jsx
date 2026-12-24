@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { contributions, education, milestones } from '../data/journey'
 import { photos } from '../data/photos'
 import { Photo } from './UI'
@@ -14,6 +14,11 @@ export default function Journey() {
   const [selected, setSelected] = useState(0)
   const timeline = useRef(null)
   const [period, title, content, photo] = entries[selected]
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => select((selected + 1) % entries.length), 5000)
+    return () => window.clearTimeout(timer)
+  }, [selected])
 
   function select(index) {
     setSelected(index)
