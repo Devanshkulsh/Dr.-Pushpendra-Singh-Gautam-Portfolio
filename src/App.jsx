@@ -6,7 +6,6 @@ import { About, University } from './components/Leadership'
 import Journey from './components/Journey'
 import Impact from './components/Impact'
 import PublicService from './components/PublicService'
-import { Media } from './components/Gallery'
 import { ChairmanMessage, Contact, Footer } from './components/Closing'
 import { themeVariables } from './theme/theme'
 
@@ -24,7 +23,6 @@ export default function App() {
             <Impact />
             <University />
             <PublicService />
-            <Media />
             <ChairmanMessage />
             <Contact />
           </main>
