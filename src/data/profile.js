@@ -11,7 +11,7 @@ export const profile = {
 export const navigation = [
   ['home', 'Home'], ['about', 'About'], ['journey', 'Journey'],
   ['leadership', 'Leadership'], ['service', 'Public service'],
-  ['media', 'Media'], ['contact', 'Contact'],
+  ['contact', 'Contact'],
 ]
 
 export const principles = [
