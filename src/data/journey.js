@@ -31,7 +31,7 @@ export const profile = {
   personalDetails: {
     fatherName: 'Late Shri Balveer Singh Gautam',
     dateOfBirth: '1 March 1985',
-    age: '45 years as mentioned in Hindi introduction; requires verification',
+    age: '45 years (requires verification)',
     address:
       'C-90, Green Avenue Colony, Satai Road, Chhatarpur, Madhya Pradesh',
     email: 'gautamchp@gmail.com',
@@ -49,7 +49,7 @@ export const profile = {
   ],
 
   responsibilityNote:
-    'Positions are recorded in the supplied Hindi introduction. Current status should be confirmed.',
+    'Current status of these positions should be confirmed.',
 }
 
 // ===============================================
@@ -108,7 +108,7 @@ export const education = [
 ]
 
 export const educationNotes = [
-  'The PDF CV reports first-class academic qualifications.',
+  'The M.A. (Applied Psychology), M.A. (Sociology), M.Ed. and Ph.D. (Education).',
   'The B.A. university should be independently confirmed.',
   'Institutions for MJMC, M.A. Education and LL.B. are not specified.',
   'Ph.D. college abbreviation RBH requires confirmation.',
@@ -152,7 +152,7 @@ export const milestones = [
   [
     '2007',
     'Expansion to Neemuch',
-    'Established two B.Ed. and D.Ed. institutions in Neemuch. The handwritten notes describe the distance from Chhatarpur as approximately 1,000 kilometres.',
+    'Established two B.Ed. and D.Ed. institutions in Neemuch. Neemuch is approximately 1,000 kilometres from Chhatarpur.',
   ],
   [
     '2009',
@@ -217,7 +217,7 @@ export const milestones = [
   [
     '2016',
     'Educational Expansion in Bhopal',
-    'Established or developed two educational institutions in Bhopal, according to the handwritten notes.',
+    'Established or developed two educational institutions in Bhopal.',
   ],
   [
     '2016',
@@ -242,17 +242,17 @@ export const milestones = [
   [
     '2021',
     'Mahakoshal Prant Vice President',
-    'Recorded as Prant Vice President in the handwritten notes. Exact organizational affiliation requires confirmation.',
+    'Mahakoshal Prant Vice President; RSS affiliation requires confirmation.',
   ],
   [
     '2022',
     'Mahakoshal Prant President',
-    'Recorded as Prant President in the handwritten notes. The Hindi introduction identifies Bharatiya Shikshan Mandal.',
+    'Mahakoshal Prant President; organizational affiliation (RSS or Bharatiya Shikshan Mandal) requires confirmation.',
   ],
   [
     '2023',
     'Aryavart University',
-    'Establishment milestone recorded as 2023 in the supplied handwritten notes.',
+    'Reported establishment milestone in 2023; formal establishment date requires confirmation.',
   ],
   [
     '2025',
@@ -309,7 +309,7 @@ export const universities = [
     foundationYear: 2021,
     establishedYear: 2023,
     establishedYearNote:
-      '2023 is the establishment milestone recorded in the handwritten notes.',
+      'Reported establishment milestone: 2023.',
     role: 'Chairman',
 
     milestones: [
@@ -319,7 +319,7 @@ export const universities = [
       },
       {
         year: 2023,
-        title: 'Establishment milestone as recorded in handwritten notes',
+        title: 'University Establishment Milestone',
       },
     ],
   },
@@ -354,7 +354,7 @@ export const aryavartUniversity = {
   location: 'Sehore, Madhya Pradesh, India',
 
   foundationYear: 2021,
-  establishmentYearInHandwrittenNotes: 2023,
+  establishmentYear: 2023,
 
   timeline: [
     {
@@ -367,15 +367,12 @@ export const aryavartUniversity = {
       year: 2023,
       title: 'University Establishment Milestone',
       description:
-        'Established as recorded in the provided handwritten notes.',
+        'Reported establishment milestone in 2023.',
     },
   ],
 
   relatedRole:
     'Chairman of Krishna Group of Education',
-
-  source:
-    'Handwritten profile notes and supplied Hindi introduction',
 
   verificationNote:
     'Verify the official establishment date before publishing the university profile.',
@@ -525,18 +522,17 @@ export const academicExperience = [
     organization:
       'Shri Krishna Teachers Training Institute, Chhatarpur',
     role: 'Assistant Professor',
-    note: 'Position recorded in the older PDF CV.',
   },
   {
     organization: 'School and University Education',
     role: 'Teaching and Research',
     subjects: ['B.A.', 'D.Ed.', 'B.Ed.'],
-    experience: 'Approximately 7 years in the older CV',
+    experience: 'Approximately 7 years',
   },
   {
     organization: 'Higher Educational Institutions',
     role: 'Academic and Administrative Management',
-    experience: '20 Years as stated in Hindi introduction',
+    experience: '20 Years',
   },
   {
     organization: 'Bagulamukhi College of Technology, Bhopal',
@@ -668,8 +664,8 @@ export const books = [
 ]
 
 export const bookNotes = [
-  'Five books are reported in the handwritten notes.',
-  'Six distinct book titles appear across the supplied PDF and Hindi introduction.',
+  'Five published books are reported.',
+  'Six distinct book titles are listed.',
   'The exact current publication count requires verification.',
 ]
 
@@ -920,7 +916,7 @@ export const organizationalRoles = [
     organization: 'Mahakoshal Prant',
     designation: 'Prant President',
     hindiDesignation: 'प्रांत अध्यक्ष',
-    note: 'Verify organizational affiliation against Hindi introduction.',
+    note: 'Organizational affiliation requires confirmation.',
   },
 
   {
@@ -944,7 +940,7 @@ export const organizationalRoles = [
     designation: 'Pradesh Sah-Sanyojak',
     hindiDesignation: 'प्रदेश सह-संयोजक',
     location: 'Sagar',
-    note: 'As recorded in handwritten notes; appointment to be confirmed.',
+    note: 'Appointment requires confirmation.',
   },
 
   {
@@ -1039,7 +1035,7 @@ export const socialActivities = [
     combinedEmployment: 28000,
 
     description:
-      'According to the supplied handwritten profile, approximately 3,000 direct and 25,000 indirect employment opportunities were generated. The combined figure is an arithmetic sum.',
+      'Reported employment generation: approximately 3,000 direct and 25,000 indirect opportunities, for a combined total of 28,000.',
   },
 ]
 
@@ -1074,7 +1070,7 @@ export const contributions = [
   ],
   [
     'शैक्षिक अवधारणा',
-    'Educational concepts mentioned in the handwritten notes.',
+    'Educational concepts.',
   ],
   [
     'गिजुभाई बधेका',
@@ -1086,11 +1082,11 @@ export const contributions = [
   ],
   [
     'National and International Research',
-    'Ten research papers reported in the handwritten profile.',
+    'Ten research papers reported.',
   ],
   [
     'National and International Seminars',
-    'Ten seminars reported in the handwritten profile.',
+    'Ten seminars reported.',
   ],
   [
     'Leadership in Journalism',
@@ -1102,7 +1098,7 @@ export const contributions = [
   ],
   [
     'Organizational Leadership',
-    'Served in Mahakoshal Prant leadership positions, according to the supplied profile.',
+    'Served in Mahakoshal Prant leadership positions; organizational affiliation requires confirmation.',
   ],
   [
     'RSS Training',
@@ -1174,12 +1170,11 @@ export const statistics = [
   {
     value: '20+',
     label: 'Years of Academic and Administrative Experience',
-    note: '20 years stated in Hindi introduction.',
   },
   {
     value: '5',
     label: 'Published Books Reported',
-    note: 'Six distinct titles identified across all provided documents.',
+    note: 'Six distinct titles are listed.',
   },
   {
     value: '10',
@@ -1228,81 +1223,70 @@ export const statistics = [
 ]
 
 // ===============================================
-// SOURCE VERIFICATION NOTES
+// VERIFICATION NOTES (INTERNAL)
 // ===============================================
 
-export const sourceReview = [
+export const verificationNotes = [
   {
     issue: 'Age and Date of Birth',
     details:
-      'Hindi introduction states 45 years, while the PDF CV records 1 March 1985 as date of birth. Requires confirmation.',
+      'The stated age of 45 years and date of birth of 1 March 1985 require reconciliation.',
   },
   {
     issue: 'Professional Experience',
     details:
-      'The older PDF CV reports approximately seven years, while the Hindi introduction reports twenty years.',
+      'Teaching and research experience is approximately seven years, while academic and administrative experience is twenty years.',
   },
   {
     issue: 'University Leadership',
     details:
-      'Chairman positions are recorded in the Hindi introduction. Verify current status before publication.',
+      'Verify the current status of chairman positions before publication.',
   },
   {
     issue: 'Aryavart University',
     details:
-      'The handwritten notes record foundation in 2021 and establishment in 2023. Confirm the formal legal establishment date.',
+      'Foundation year: 2021; reported establishment year: 2023. Confirm the formal legal establishment date.',
   },
   {
     issue: 'Mahakoshal Leadership',
     details:
-      'Handwritten notes mention Prant leadership in an RSS-related section, whereas the Hindi introduction identifies Bharatiya Shikshan Mandal.',
+      'Mahakoshal Prant leadership affiliation (RSS or Bharatiya Shikshan Mandal) requires confirmation.',
   },
   {
     issue: 'Publications',
     details:
-      'Five books are reported in the notes. Six distinct book titles appear across the supplied resources.',
+      'Five published books are reported, while six distinct titles are listed. Confirm the publication count.',
   },
   {
     issue: 'Research and Seminars',
     details:
-      'Ten research papers and ten seminars are reported. Only the individually documented titles and events are listed.',
+      'Ten research papers and ten seminars are reported. The list of individual titles and events is not exhaustive.',
   },
   {
     issue: 'Institution Counts',
     details:
-      'Year-wise institutional counts are sourced from the handwritten notes. Distinct and cumulative totals require confirmation.',
+      'Distinct and cumulative institutional totals require confirmation.',
   },
   {
     issue: 'Employment Statistics',
     details:
-      'Direct and indirect employment figures are reported in the supplied profile and have not been independently verified.',
+      'Direct and indirect employment figures have not been independently verified.',
   },
   {
     issue: 'Yogeshwar University',
     details:
-      'Foundation year is recorded as 2026. Formal establishment details are not provided.',
+      'Foundation year: 2026. Formal establishment details remain unconfirmed.',
   },
   {
     issue: 'Political Appointment',
     details:
-      'The 2026 BJP Teachers Cell designation is recorded in handwritten notes. Official appointment details require confirmation.',
+      'Official appointment details for the 2026 BJP Teachers Cell designation require confirmation.',
   },
   {
     issue: 'Personal Details',
     details:
       'Confirm permission before publishing residential address, telephone numbers and date of birth.',
   },
-]
-
-// ===============================================
-// PROVIDED RESOURCES
-// ===============================================
-
-export const sources = [
-  'Handwritten Profile Notes — Pages 1 to 5',
-  'Dr. P.S. Gautam Bio-data PDF',
-  'Hindi Brief Introduction Word Document',
-  'Original Pasted JavaScript Data',
 ]
 
 // ===============================================
@@ -1410,16 +1394,6 @@ export const displaySections = [
     title: 'Achievements in Numbers',
     data: statistics,
   },
-  {
-    id: 'source-review',
-    title: 'Source Verification',
-    data: sourceReview,
-  },
-  {
-    id: 'sources',
-    title: 'Provided Resources',
-    data: sources,
-  },
 ]
 
 // ===============================================
@@ -1447,7 +1421,6 @@ export default {
   socialActivities,
   contributions,
   statistics,
-  sourceReview,
-  sources,
+  verificationNotes,
   displaySections,
 }
