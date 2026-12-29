@@ -118,8 +118,11 @@ button { cursor: pointer; }
 .university__head { display: grid; grid-template-columns: 1.65fr 1fr; gap: 22px 46px; align-items: end; margin-bottom: clamp(23px, 4vw, 56px); }
 .university__head > p { max-width: 38ch; justify-self: end; color: var(--site-muted); }
 .university { padding-top: 18px; }
-.university__intro { margin-bottom: clamp(28px, 3vw, 48px); }
-.university h2 { font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 500; }
+.university__intro { margin-bottom: clamp(28px, 3vw, 48px); border-top: 1px solid var(--site-accent); }
+.university__intro .section-tab { width: fit-content; max-width: 100%; padding-block: .65em; }
+.university h3 { font-size: clamp(1.5rem, 3vw, 2.6rem); font-weight: 500; line-height: 1.12; letter-spacing: -.035em; color: var(--site-primary); }
+.university__campuses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 40px); }
+.university__campuses h3 { margin-top: .65em; }
 .university__facts {
   display: flex;
   align-items: center;
@@ -132,8 +135,18 @@ button { cursor: pointer; }
 .university__facts div { display: flex; gap: .3em; }
 .university__facts div + div { border-left: 1px solid var(--site-accent); padding-left: 1em; }
 .university__location { display: none; }
-.university__image a { display: block; outline-offset: -4px; }
-.university__image img { height: auto; aspect-ratio: 2.85; object-position: 64% top; }
+.university__image { display: block; outline-offset: -4px; }
+.university__image img { display: block; width: 100%; height: auto; aspect-ratio: 1916 / 821; object-fit: cover; }
+.university__milestone {
+  max-width: 34rem;
+  margin-top: clamp(28px, 4vw, 48px);
+  margin-inline: auto;
+  padding: clamp(16px, 2.5vw, 24px);
+  border: 1px solid var(--site-subtle);
+  background: var(--site-surface);
+}
+.university__milestone h3 { margin-block: .35em; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.university__milestone p:last-child { color: var(--site-muted); }
 
 .initiatives__list { border-top: 1px solid var(--site-subtle); }
 .initiative { display: grid; grid-template-columns: minmax(145px, .65fr) 34px 1.5fr; align-items: center; gap: clamp(14px, 3vw, 42px); padding-block: 13px; border-bottom: 1px solid var(--site-subtle); }
@@ -356,10 +369,7 @@ button { cursor: pointer; }
   .message__copy { grid-row: 1; }
   .university__head > p { justify-self: start; }
   .university { padding-bottom: 0; }
-  .university__intro { text-align: center; margin-bottom: 24px; }
-  .university__intro .eyebrow { font-size: .68rem; letter-spacing: .16em; }
-  .university h2 { margin-top: 14px; font-size: clamp(2.1rem, 9vw, 2.8rem); }
-  .university h2 em { display: block; font: 400 1.2em/1.08 var(--site-font); }
+  .university__intro { margin-bottom: 24px; }
   .university__facts {
     display: grid;
     grid-template-columns: 39% 61%;
@@ -374,11 +384,11 @@ button { cursor: pointer; }
   .university__facts div + div { padding: 0 0 0 10px; border-color: var(--site-subtle); }
   .university__facts dt { display: block; font-size: .75rem; color: var(--site-muted); }
   .university__facts dd { text-wrap: balance; }
-  .university__image img { aspect-ratio: 2.35; object-position: center top; }
   .message__portrait { max-width: 500px; }
   .message__portrait img { aspect-ratio: 1.08; }
 }
 @media (max-width: 600px) {
+  .university__campuses { grid-template-columns: minmax(0, 1fr); }
   .eyebrow { font-size: .75rem; letter-spacing: .15em; }
   .initiative { grid-template-columns: 1fr; gap: 10px; padding-block: 16px; }
   .initiative > span { padding-top: 0; }

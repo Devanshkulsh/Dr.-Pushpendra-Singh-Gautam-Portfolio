@@ -10,15 +10,14 @@
   gap: 24px;
 }
 
-.journey__header h2 {
-  font-size: clamp(2.65rem, 5.6vw, 5rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -.045em;
+.journey__header--intro {
+  border-top: 1px solid var(--site-accent);
 }
 
-.journey__header h2 span {
-  color: var(--site-restoration);
+.journey__header .section-tab {
+  width: max-content;
+  min-width: clamp(155px, 15.4vw, 250px);
+  max-width: 100%;
 }
 
 .journey__header p {
