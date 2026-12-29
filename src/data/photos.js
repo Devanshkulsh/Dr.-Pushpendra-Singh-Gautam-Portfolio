@@ -23,6 +23,12 @@ export const photos = {
     height: 516,
   },
   campus: photo('univeristy.webp', 'University campus', 'Main campus of Shri Krishna University', '/', { width: 876, height: 584 }),
+  aryavartCampus: {
+    src: '/images/aryavart-university-campus.png',
+    alt: 'Front of the Aryavart University campus in daylight',
+    width: 1916,
+    height: 821,
+  },
   campusEast: photo('campus-east.webp', 'Academic buildings', 'Academic buildings at Shri Krishna University', '/', { width: 876, height: 584 }),
   campusWest: photo('campus-west.webp', 'Campus grounds', 'Grounds of Shri Krishna University', '/', { width: 876, height: 584 }),
   library: photo('library.webp', 'Academic library', 'Academic library at Shri Krishna University', '/library', {

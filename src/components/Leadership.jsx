@@ -9,6 +9,7 @@ import {
   university
 } from '../data/profile'
 import { photos } from '../data/photos'
+import { universities } from '../data/journey'
 import { Action, Label, Photo } from './UI'
 
 const socialIcons = {
@@ -104,36 +105,67 @@ export function Philosophy() {
 }
 
 export function University() {
+  const [shriKrishna, aryavart, yogeshwar] = universities
+
   return (
     <section
       id="leadership"
       tabIndex={-1}
       className="section university"
+      aria-labelledby="leadership-title"
     >
-      <Reveal className="wrap university__intro">
-        <Label>Institutional leadership</Label>
-        <h2>Shri Krishna <em>University.</em></h2>
-        <dl className="university__facts">
-          <div>
-            <dt>Established</dt>
-            <dd><time dateTime="2018-05-26">26 May 2018</time></dd>
-          </div>
-          <div>
-            <dt className="university__location">Location</dt>
-            <dd>Chhatarpur, Madhya Pradesh</dd>
-          </div>
-        </dl>
-      </Reveal>
+      <div className="wrap">
+        <header className="university__intro">
+          <h2 className="section-tab" id="leadership-title">Institutional Leadership</h2>
+        </header>
+      </div>
 
-      <Reveal
-        as="figure"
-        className="university__image"
-        image
-      >
-        <a href={university} aria-label="Visit Shri Krishna University’s website">
-          <Photo image={photos.campus} sizes="100vw" />
-        </a>
-      </Reveal>
+      <div className="wrap university__campuses">
+        <Reveal as="article" aria-labelledby="shri-krishna-title">
+          <a className="university__image" href={university} aria-label="Visit Shri Krishna University’s website">
+            <Photo image={photos.campus} />
+          </a>
+          <h3 id="shri-krishna-title">{shriKrishna.name}</h3>
+          <dl className="university__facts">
+            <div>
+              <dt>Established</dt>
+              <dd><time dateTime="2018-05-26">26 May 2018</time></dd>
+            </div>
+            <div>
+              <dt className="university__location">Location</dt>
+              <dd>{shriKrishna.location}</dd>
+            </div>
+          </dl>
+        </Reveal>
+
+        <Reveal as="article" aria-labelledby="aryavart-title">
+          <figure className="university__image">
+            <Photo image={photos.aryavartCampus} />
+          </figure>
+          <h3 id="aryavart-title">{aryavart.name}</h3>
+          <dl className="university__facts">
+            <div>
+              <dt>Foundation laid</dt>
+              <dd><time>{aryavart.foundationYear}</time></dd>
+            </div>
+            <div>
+              <dt className="university__location">Location</dt>
+              <dd>{aryavart.location}</dd>
+            </div>
+          </dl>
+        </Reveal>
+      </div>
+
+      <div className="wrap">
+        <Reveal as="article" className="university__milestone" aria-labelledby="yogeshwar-title">
+          <Label>Foundation milestone</Label>
+          <h3 id="yogeshwar-title">{yogeshwar.name}</h3>
+          <p>
+            Dr. Pushpendra Singh Gautam laid its foundation in {yogeshwar.location}{' '}
+            in <time>{yogeshwar.foundationYear}</time>.
+          </p>
+        </Reveal>
+      </div>
 
     </section>
   )

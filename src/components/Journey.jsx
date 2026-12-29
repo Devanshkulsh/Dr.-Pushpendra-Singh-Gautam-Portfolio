@@ -142,7 +142,7 @@ function JourneyRow({ id, label, cards, heading }) {
 
   return (
     <div className="journey__row">
-        <header className="journey__header">
+        <header className={heading ? 'journey__header journey__header--intro' : 'journey__header'}>
           {heading}
           <div className="journey__controls">
             <button type="button" aria-label={`Previous ${label} card`} aria-controls={id}
@@ -190,7 +190,7 @@ export default function Journey() {
       <div className="wrap">
         <JourneyRow id="journey-timeline" label="journey" cards={milestoneCards} heading={
           <div>
-            <h2 id="journey-title">The <span>Journey</span></h2>
+            <h2 className="section-tab" id="journey-title">The Journey</h2>
             <p>From his first newsroom to building universities and serving communities.</p>
           </div>
         } />
