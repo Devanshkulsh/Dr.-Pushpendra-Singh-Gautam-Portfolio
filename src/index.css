@@ -368,7 +368,7 @@ button { cursor: pointer; }
   .message, .philosophy__grid, .university__head { grid-template-columns: minmax(0, 1fr); }
   .message__copy { grid-row: 1; }
   .university__head > p { justify-self: start; }
-  .university { padding-bottom: 0; }
+  .university { padding-bottom: 24px; }
   .university__intro { margin-bottom: 24px; }
   .university__facts {
     display: grid;
