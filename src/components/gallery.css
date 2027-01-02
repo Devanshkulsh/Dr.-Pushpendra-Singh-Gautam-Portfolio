@@ -1,0 +1,67 @@
+.portrait-gallery {
+  padding-block: clamp(48px, 6vw, 96px);
+  background: var(--site-surface);
+}
+.portrait-gallery--full {
+  padding-top: calc(var(--nav-offset) + clamp(32px, 4vw, 64px));
+}
+.portrait-gallery__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-bottom: clamp(20px, 2.5vw, 40px);
+  border-bottom: 1px solid var(--site-subtle);
+  margin-bottom: clamp(16px, 2vw, 28px);
+}
+.portrait-gallery__head .eyebrow { color: #775b23; margin-bottom: 12px; }
+.portrait-gallery__head .action {
+  border: 1px solid var(--site-primary);
+  border-radius: 99px;
+  color: var(--site-primary);
+}
+.portrait-gallery__head .action:hover { background: var(--site-primary); color: var(--site-light); }
+.portrait-wall {
+  --photo-gap: clamp(10px, 1.4vw, 22px);
+  columns: 2;
+  column-gap: var(--photo-gap);
+}
+.portrait-gallery--full .portrait-wall { columns: 3; }
+.portrait-wall button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-bottom: var(--photo-gap);
+  break-inside: avoid;
+  overflow: hidden;
+  border-radius: var(--site-radius);
+  cursor: zoom-in;
+  background: var(--site-subtle);
+}
+.portrait-wall img { display: block; width: 100%; height: auto; transition: transform .45s ease; }
+.portrait-wall button span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #17130fc9;
+  color: white;
+  font-size: 1.25rem;
+}
+.portrait-wall button:focus-visible { outline: 3px solid var(--site-restoration); outline-offset: -3px; }
+.portrait-wall button:focus-visible span { color: var(--site-primary); background: var(--site-accent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portrait-wall button:hover img { transform: scale(1.025); }
+}
+@media (max-width: 760px) {
+  .portrait-gallery--full .portrait-wall { columns: 2; }
+}
+@media (max-width: 480px) {
+  .portrait-gallery__head { align-items: start; }
+  .portrait-gallery__head .action { min-height: 44px; }
+}

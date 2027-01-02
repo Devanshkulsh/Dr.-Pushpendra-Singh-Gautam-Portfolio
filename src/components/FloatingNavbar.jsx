@@ -1,9 +1,10 @@
-﻿
+
 import { useEffect, useRef, useState } from 'react'
 import { navigation, profile } from '../data/profile'
 import { Arrow, Monogram } from './UI'
 
-export default function FloatingNavbar() {
+export default function FloatingNavbar({ galleryPage = false }) {
+  const home = galleryPage ? import.meta.env.BASE_URL : ''
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
   const menu = useRef(null)
@@ -24,7 +25,7 @@ export default function FloatingNavbar() {
         .sort((a, b) => b[1] - a[1])
 
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
-      setActive(atBottom ? 'contact' : visible[0]?.[0] ?? 'home')
+      setActive(galleryPage ? 'gallery' : atBottom ? 'contact' : visible[0]?.[0] ?? 'home')
       setScrolled(window.scrollY > 34)
       frame = 0
     }
@@ -51,7 +52,7 @@ export default function FloatingNavbar() {
       desktop.removeEventListener('change', closeOnDesktop)
       cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [galleryPage])
 
   function openMenu() {
     menu.current.showModal()
@@ -68,7 +69,7 @@ export default function FloatingNavbar() {
     <header className={scrolled ? 'floating-header floating-header--scrolled' : 'floating-header'}>
       <div className="floating-bar">
         <a
-          href="#home"
+          href={`${home}#home`}
           aria-label={`${profile.name}, home`}
           className="nav-logo"
         >
@@ -85,7 +86,7 @@ export default function FloatingNavbar() {
           {navigation.map(([id, title]) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`${id === 'gallery' ? '' : home}#${id}`}
               aria-current={active === id ? 'location' : undefined}
             >
               {title}
@@ -93,7 +94,7 @@ export default function FloatingNavbar() {
           ))}
         </nav>
 
-        <a className="floating-contact" href="#contact">Get In Touch <Arrow /></a>
+        <a className="floating-contact" href={`${home}#contact`}>Get In Touch <Arrow /></a>
 
         <button
           className="menu-trigger"
@@ -130,7 +131,7 @@ export default function FloatingNavbar() {
           {navigation.map(([id, title], index) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={`${id === 'gallery' ? '' : home}#${id}`}
               onClick={chooseSection}
               style={{ '--menu-index': index }}
               aria-current={active === id ? 'location' : undefined}

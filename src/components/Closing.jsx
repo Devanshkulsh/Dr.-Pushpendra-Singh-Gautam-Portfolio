@@ -20,7 +20,7 @@ export function ChairmanMessage() {
 
       <figure>
         <img
-          src={`${import.meta.env.BASE_URL}images/chairman-desk.webp`}
+          src={`${import.meta.env.BASE_URL}images/chairman-desk2.webp`}
           alt={`Illustrated portrait of ${profile.name} raising one finger`}
           width="1254" height="1254" loading="lazy" decoding="async"
         />
@@ -107,7 +107,7 @@ export function Footer() {
   return (
     <footer className="footer bg-primary text-light">
       <div className="wrap footer__inner">
-        <a className="footer__brand" href="#home">
+        <a className="footer__brand" href={`${import.meta.env.BASE_URL}#home`}>
           <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" loading="lazy" />
           <span>
             {profile.name}
